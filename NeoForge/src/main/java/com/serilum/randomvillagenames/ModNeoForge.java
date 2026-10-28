@@ -1,11 +1,13 @@
-package com.natamus.randomvillagenames;
+package com.serilum.randomvillagenames;
 
 import com.natamus.collective.check.RegisterMod;
 import com.natamus.collective.check.ShouldLoadCheck;
-import com.natamus.randomvillagenames.neoforge.events.NeoForgeSetVillageSignEvent;
-import com.natamus.randomvillagenames.util.Reference;
+import com.serilum.randomvillagenames.neoforge.config.IntegrateNeoForgeConfig;
+import com.serilum.randomvillagenames.neoforge.events.NeoForgeSetVillageSignEvent;
+import com.serilum.randomvillagenames.util.Reference;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModLoadingContext;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent;
 
@@ -21,6 +23,8 @@ public class ModNeoForge {
 
 		setGlobalConstants();
 		ModCommon.init();
+
+		IntegrateNeoForgeConfig.registerScreen(ModLoadingContext.get());
 
 		RegisterMod.register(Reference.NAME, Reference.MOD_ID, Reference.VERSION, Reference.ACCEPTED_VERSIONS);
 	}
