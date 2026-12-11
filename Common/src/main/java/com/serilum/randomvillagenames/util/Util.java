@@ -1,10 +1,10 @@
 package com.serilum.randomvillagenames.util;
 
-import com.natamus.collective.data.GlobalVariables;
-import com.natamus.collective.functions.DimensionFunctions;
-import com.natamus.collective.functions.FABFunctions;
-import com.natamus.collective.functions.SignFunctions;
-import com.natamus.collective.functions.WorldFunctions;
+import com.serilum.collective.data.GlobalVariables;
+import com.serilum.collective.functions.DimensionFunctions;
+import com.serilum.collective.functions.FABFunctions;
+import com.serilum.collective.functions.SignFunctions;
+import com.serilum.collective.functions.WorldFunctions;
 import com.serilum.randomvillagenames.config.ConfigHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;

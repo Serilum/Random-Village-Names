@@ -1,8 +1,8 @@
 package com.serilum.randomvillagenames.events;
 
-import com.natamus.collective.functions.BlockPosFunctions;
-import com.natamus.collective.functions.HashMapFunctions;
-import com.natamus.collective.functions.TileEntityFunctions;
+import com.serilum.collective.functions.BlockPosFunctions;
+import com.serilum.collective.functions.HashMapFunctions;
+import com.serilum.collective.functions.TileEntityFunctions;
 import com.serilum.randomvillagenames.config.ConfigHandler;
 import com.serilum.randomvillagenames.util.Util;
 import net.minecraft.core.BlockPos;
@@ -55,7 +55,7 @@ public class SetVillageSignEvent {
 
 		Registry<Structure> structureRegistry = serverlevel.registryAccess().lookupOrThrow(Registries.STRUCTURE);
 		for (StructureStart structureStart : chunk.getAllStarts().values()) {
-			if (!structureStart.isValid()) {
+			if (structureStart.getPieces().isEmpty()) {
 				continue;
 			}
 

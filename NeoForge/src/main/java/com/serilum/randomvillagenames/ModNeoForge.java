@@ -1,7 +1,7 @@
 package com.serilum.randomvillagenames;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.randomvillagenames.neoforge.config.IntegrateNeoForgeConfig;
 import com.serilum.randomvillagenames.neoforge.events.NeoForgeSetVillageSignEvent;
 import com.serilum.randomvillagenames.util.Reference;

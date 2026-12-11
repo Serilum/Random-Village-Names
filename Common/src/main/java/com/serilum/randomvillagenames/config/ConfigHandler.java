@@ -1,6 +1,6 @@
 package com.serilum.randomvillagenames.config;
 
-import com.natamus.collective.config.DuskConfig;
+import com.serilum.collective.config.DuskConfig;
 import com.serilum.randomvillagenames.util.Reference;
 
 import java.util.ArrayList;

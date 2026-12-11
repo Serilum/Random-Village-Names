@@ -1,6 +1,6 @@
 package com.serilum.randomvillagenames;
 
-import com.natamus.collective.config.GenerateJSONFiles;
+import com.serilum.collective.config.GenerateJSONFiles;
 import com.serilum.randomvillagenames.config.ConfigHandler;
 import com.serilum.randomvillagenames.util.Reference;
 
