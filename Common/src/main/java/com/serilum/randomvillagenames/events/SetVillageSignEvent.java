@@ -3,7 +3,9 @@ package com.serilum.randomvillagenames.events;
 import com.serilum.collective.functions.BlockPosFunctions;
 import com.serilum.collective.functions.HashMapFunctions;
 import com.serilum.collective.functions.TileEntityFunctions;
+import com.serilum.randomvillagenames.compat.ModCompatibility;
 import com.serilum.randomvillagenames.config.ConfigHandler;
+import com.serilum.randomvillagenames.data.Constants;
 import com.serilum.randomvillagenames.util.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -11,7 +13,6 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.StructureTags;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.WallSignBlock;
@@ -30,6 +31,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 public class SetVillageSignEvent {
 	private static final HashMap<ServerLevel, CopyOnWriteArrayList<BlockPos>> villagesToSign = new HashMap<>();
+	private static final HashMap<ServerLevel, CopyOnWriteArrayList<BlockPos>> villageMarkersToName = new HashMap<>();
 
 	public static void onWorldTick(ServerLevel serverlevel) {
 		CopyOnWriteArrayList<BlockPos> villages = HashMapFunctions.computeIfAbsent(villagesToSign, serverlevel, k -> new CopyOnWriteArrayList<>());
@@ -46,6 +48,21 @@ public class SetVillageSignEvent {
 			villages.remove(villagepos);
 			setVillageSign(serverlevel, villagepos);
 		}
+
+		CopyOnWriteArrayList<BlockPos> markers = HashMapFunctions.computeIfAbsent(villageMarkersToName, serverlevel, k -> new CopyOnWriteArrayList<>());
+		for (BlockPos markerPos : markers) {
+			if (!serverlevel.hasChunk(markerPos.getX() >> 4, markerPos.getZ() >> 4) || !ModCompatibility.isVillageMarker(serverlevel, serverlevel.getBlockState(markerPos))) {
+				markers.remove(markerPos);
+				continue;
+			}
+
+			if (!ModCompatibility.isVillageMarkerReady(serverlevel, markerPos)) {
+				continue;
+			}
+
+			markers.remove(markerPos);
+			ModCompatibility.nameVillageMarker(serverlevel, markerPos);
+		}
 	}
 
 	public static void onChunkLoad(ServerLevel serverlevel, LevelChunk chunk) {
@@ -59,7 +76,7 @@ public class SetVillageSignEvent {
 				continue;
 			}
 
-			if (!structureRegistry.wrapAsHolder(structureStart.getStructure()).is(StructureTags.VILLAGE)) {
+			if (!structureRegistry.wrapAsHolder(structureStart.getStructure()).is(Constants.NAMED_VILLAGES)) {
 				continue;
 			}
 
@@ -71,6 +88,17 @@ public class SetVillageSignEvent {
 			CopyOnWriteArrayList<BlockPos> villages = HashMapFunctions.computeIfAbsent(villagesToSign, serverlevel, k -> new CopyOnWriteArrayList<>());
 			if (!villages.contains(villagepos)) {
 				villages.add(villagepos);
+			}
+		}
+
+		if (!ModCompatibility.isVillageMarkerModLoaded()) {
+			return;
+		}
+
+		CopyOnWriteArrayList<BlockPos> markers = HashMapFunctions.computeIfAbsent(villageMarkersToName, serverlevel, k -> new CopyOnWriteArrayList<>());
+		for (BlockPos markerPos : chunk.getBlockEntitiesPos()) {
+			if (ModCompatibility.isVillageMarker(serverlevel, chunk.getBlockState(markerPos)) && !markers.contains(markerPos)) {
+				markers.add(markerPos);
 			}
 		}
 	}
@@ -124,7 +152,7 @@ public class SetVillageSignEvent {
 		SignBlockEntity signentity = (SignBlockEntity) te;
 		SignText.Mutable signtext = signentity.getText(SignTextSlot.FRONT).asMutable();
 		int lineindex = 0;
-		for (String line : Util.getVillageSignLines(Util.getRandomVillageName(serverlevel))) {
+		for (String line : Util.getVillageSignLines(Util.getVillageName(serverlevel, villagepos))) {
 			signtext = signtext.setLine(lineindex, Component.literal(line));
 			lineindex += 1;
 		}

@@ -31,6 +31,7 @@ public class Util {
 	private static final List<String> zoneprefixes = new ArrayList<>(Arrays.asList("[na]", "[area]", "[region]", "[zone]"));
 	private static final HashMap<ServerLevel, CopyOnWriteArrayList<BlockPos>> signedVillages = new HashMap<>();
 	private static final HashMap<ServerLevel, CopyOnWriteArrayList<String>> usedVillageNames = new HashMap<>();
+	private static final HashMap<ServerLevel, HashMap<BlockPos, String>> villageNames = new HashMap<>();
 
 	public static boolean hasAreasSignNeaby(Level level, BlockPos pos, int radius) {
 		List<BlockPos> signsaround = FABFunctions.getAllTileEntityPositionsNearbyPosition(BlockEntityTypes.SIGN, radius, level, pos);
@@ -109,6 +110,26 @@ public class Util {
 		return villageName;
 	}
 
+	public static String getVillageName(ServerLevel serverLevel, BlockPos villagePos) {
+		HashMap<BlockPos, String> storedNames = getStoredVillageNames(serverLevel);
+		if (storedNames.containsKey(villagePos)) {
+			return storedNames.get(villagePos);
+		}
+
+		String villageName = getRandomVillageName(serverLevel);
+		if (villageName == null) {
+			return null;
+		}
+
+		storedNames.put(villagePos, villageName);
+		writeVillageNames(serverLevel, storedNames);
+		return villageName;
+	}
+
+	public static boolean hasVillageName(ServerLevel serverLevel, BlockPos villagePos) {
+		return getStoredVillageNames(serverLevel).containsKey(villagePos);
+	}
+
 	public static List<String> getVillageSignLines(String villageName) {
 		List<String> signLines = new ArrayList<>(Arrays.asList("[Area] 60", ""));
 		if (villageName == null) {
@@ -173,6 +194,41 @@ public class Util {
 			usedVillageNames.put(serverLevel, new CopyOnWriteArrayList<>(readDataLines(serverLevel, "used_names.txt")));
 		}
 		return usedVillageNames.get(serverLevel);
+	}
+
+	private static HashMap<BlockPos, String> getStoredVillageNames(ServerLevel serverLevel) {
+		if (!villageNames.containsKey(serverLevel)) {
+			villageNames.put(serverLevel, readVillageNames(serverLevel));
+		}
+
+		return villageNames.get(serverLevel);
+	}
+
+	private static HashMap<BlockPos, String> readVillageNames(ServerLevel serverLevel) {
+		HashMap<BlockPos, String> storedNames = new HashMap<>();
+
+		for (String line : readDataLines(serverLevel, "village_names.txt")) {
+			String[] parts = line.split(",", 3);
+			if (parts.length != 3) {
+				continue;
+			}
+
+			try {
+				storedNames.put(new BlockPos(Integer.parseInt(parts[0]), 0, Integer.parseInt(parts[1])), parts[2]);
+			}
+			catch (NumberFormatException ignored) { }
+		}
+
+		return storedNames;
+	}
+
+	private static void writeVillageNames(ServerLevel serverLevel, HashMap<BlockPos, String> storedNames) {
+		List<String> lines = new ArrayList<>();
+
+		for (BlockPos villagePos : storedNames.keySet()) {
+			lines.add(villagePos.getX() + "," + villagePos.getZ() + "," + storedNames.get(villagePos));
+		}
+		writeDataLines(serverLevel, "village_names.txt", lines);
 	}
 
 	private static CopyOnWriteArrayList<BlockPos> readSignedVillages(ServerLevel serverLevel) {

@@ -1,0 +1,26 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:village",
+    {
+      "id": "#underground_village:village",
+      "required": false
+    },
+    {
+      "id": "underground_village:underground_village",
+      "required": false
+    },
+    {
+      "id": "underground_village:underwater_village",
+      "required": false
+    },
+    {
+      "id": "stoneholm:underground_village",
+      "required": false
+    },
+    {
+      "id": "stoneholm:underground_village_deepslate",
+      "required": false
+    }
+  ]
+}
