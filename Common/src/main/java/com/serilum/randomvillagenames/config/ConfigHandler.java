@@ -16,6 +16,7 @@ public class ConfigHandler extends DuskConfig {
 	@Entry public static boolean useEachNameOnce = false;
 	@Entry public static boolean placeSignsUnderground = false;
 	@Entry(min = 1, max = 10) public static int undergroundSignDepth = 3;
+	@Entry public static boolean nameVillageWaystones = true;
 
 	public static void initConfig() {
 		configMetaData.put("customVillageNames", Arrays.asList(
@@ -32,6 +33,9 @@ public class ConfigHandler extends DuskConfig {
 		));
 		configMetaData.put("undergroundSignDepth", Arrays.asList(
 			"How many blocks below the surface the sign is placed when 'placeSignsUnderground' is enabled."
+		));
+		configMetaData.put("nameVillageWaystones", Arrays.asList(
+			"Whether a village's waystone from the Waystones mod gets the village's name."
 		));
 
 		DuskConfig.init(Reference.NAME, Reference.MOD_ID, ConfigHandler.class);

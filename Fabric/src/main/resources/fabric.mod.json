@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "randomvillagenames",
-  "version": "5.0",
+  "version": "6.0",
 
   "name": "Random Village Names",
   "description": "Gives all villages a random name from a preset list. Uses the Areas mod to display the name in the GUI.",
@@ -23,7 +23,7 @@
     "fabric-api": "*",
     "minecraft": ">=26.3",
     "java": ">=25",
-    "collective": ">=8.61"
+    "collective": ">=8.98"
   },
 
   "recommends" : {
@@ -45,7 +45,6 @@
 	  "If you would like to contribute too, check out https://serilum.com/donate",
 	  " ",
 	  "Membership sponsors:",
-	  " AnyankaT",
 	  " aternosorg",
 	  " Cherriesaurus",
 	  " Linda Jansen",
