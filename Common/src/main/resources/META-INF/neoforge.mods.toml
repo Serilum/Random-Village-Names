@@ -14,7 +14,7 @@ description='''Gives all villages a random name from a preset list. Uses the Are
 '''
 credits='''Thank you very much to my Membership sponsors for supporting the development of this mod:  
 
-aternosorg, Cherriesaurus, Linda Jansen, MWS, Tyler Behl   
+aternosorg, Cherriesaurus, Linda Jansen, losivart, MWS, Tyler Behl   
 
 If you would like to contribute too, check out https://serilum.com/donate Appreciate it! <3   
 '''
@@ -22,7 +22,7 @@ If you would like to contribute too, check out https://serilum.com/donate Apprec
 [[dependencies.randomvillagenames]]
     modId="collective"
     type="required"
-    versionRange="[8.98,)"
+    versionRange="[9.2,)"
     ordering="NONE"
     side="BOTH"
 
@@ -36,7 +36,7 @@ If you would like to contribute too, check out https://serilum.com/donate Apprec
 [[dependencies.randomvillagenames]]
     modId="minecraft"
     type="required"
-    versionRange="[26.4]"
+    versionRange="[26.4.1]"
     ordering="NONE"
     side="BOTH"
 
